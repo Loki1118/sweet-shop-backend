@@ -17,7 +17,7 @@ export const registerUser = async (req, res) => {
       .cookie("jwt", generateToken(user._id, user.role), {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
-        sameSite: "Strict",
+        sameSite: process.env.NODE_ENV === "production" ? "None" : "Lax",
         maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
       })
       .status(201)
@@ -49,7 +49,7 @@ export const loginUser = async (req, res) => {
       .cookie("jwt", generateToken(user._id, user.role), {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
-        sameSite: "Strict",
+        sameSite: process.env.NODE_ENV === "production" ? "None" : "Lax",
         maxAge: 7 * 24 * 60 * 60 * 1000,
       })
       .status(200)
@@ -73,7 +73,7 @@ export const logoutUser = async (req, res) => {
       .cookie("jwt", "", {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
-        sameSite: "Strict",
+        sameSite: process.env.NODE_ENV === "production" ? "None" : "Lax",
         maxAge: 0,
       })
       .status(200)
